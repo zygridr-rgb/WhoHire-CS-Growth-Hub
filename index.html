@@ -221,9 +221,17 @@
         max-width: 1120px;
         margin: 0 auto;
         display: flex;
-        justify-content: space-between;
-        gap: 12px;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 16px;
         flex-wrap: wrap;
+        padding-right: 160px;
+      }
+      @media (max-width: 640px) {
+        .footer-inner {
+          padding-right: 0;
+          padding-bottom: 52px;
+        }
       }
       .footer-inner a { color: var(--muted); text-decoration: none; }
       .footer-inner a:hover { color: var(--slate); text-decoration: underline; }
