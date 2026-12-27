@@ -3,21 +3,421 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Focus Pad</title>
-    <meta name="description" content="A clean React workspace built with Tailwind CSS and Lucide icons for tasks, notes, and quick utilities." />
-    <meta property="og:title" content="Focus Pad" />
-    <meta property="og:description" content="A clean React workspace built with Tailwind CSS and Lucide icons for tasks, notes, and quick utilities." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <title>CS Growth Hub — Request Access</title>
+    <meta name="description" content="Private live demo for CS Growth Hub. Request permission to view." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --slate: #202C38;
+        --purple: #5348C2;
+        --purple-hover: #4338A8;
+        --muted: #5A6673;
+        --border: #DCE2E8;
+        --canvas: #F8FAFC;
+        --surface: #FFFFFF;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--canvas);
+        color: var(--slate);
+        line-height: 1.55;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        -webkit-font-smoothing: antialiased;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 18px 24px;
+      }
+      .header-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 800;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+        color: var(--slate);
+        white-space: nowrap;
+      }
+      .header-note {
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      main {
+        flex: 1;
+        max-width: 1120px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 56px 24px 72px;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 56px;
+        align-items: start;
+      }
+      @media (max-width: 860px) {
+        main { grid-template-columns: 1fr; gap: 36px; padding: 36px 20px 56px; }
+      }
+      .kicker {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(32px, 4vw, 48px);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: var(--slate);
+        text-wrap: balance;
+        margin-bottom: 18px;
+      }
+      .lead {
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 52ch;
+        margin-bottom: 36px;
+      }
+      .steps {
+        border-top: 1px solid var(--border);
+      }
+      .step {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 12px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .step-num {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--purple);
+        font-variant-numeric: tabular-nums;
+      }
+      .step h3 {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .step p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 32px;
+      }
+      .card h2 {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        margin-bottom: 6px;
+      }
+      .card-sub {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+      .field { margin-bottom: 16px; }
+      label.field-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--slate);
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      input[type="email"],
+      textarea {
+        width: 100%;
+        padding: 11px 13px;
+        font: inherit;
+        font-size: 15px;
+        color: var(--slate);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        outline: none;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+      input:focus, textarea:focus {
+        border-color: var(--purple);
+        box-shadow: 0 0 0 3px rgba(83, 72, 194, 0.14);
+      }
+      textarea { min-height: 76px; resize: vertical; }
+      .checks { display: flex; flex-direction: column; gap: 8px; }
+      .check-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .check-row:hover { border-color: #B9C4D0; }
+      .check-row input { margin-top: 3px; accent-color: var(--purple); }
+      .check-row strong { display: block; font-size: 14px; font-weight: 600; color: var(--slate); }
+      .check-row small { display: block; font-size: 12px; color: var(--muted); }
+      .btn {
+        width: 100%;
+        margin-top: 8px;
+        padding: 13px 20px;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        color: #FFFFFF;
+        background: var(--purple);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 150ms ease;
+      }
+      .btn:hover { background: var(--purple-hover); }
+      .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+      .hidden { display: none; }
+      .error-msg {
+        margin-top: 12px;
+        font-size: 13px;
+        color: #B91C1C;
+      }
+      .success-box h2 { margin-bottom: 8px; }
+      .success-box p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+      .link-btn {
+        display: inline-block;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--slate);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        text-decoration: none;
+      }
+      .link-btn:hover { border-color: var(--slate); }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 20px 24px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .footer-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .footer-inner a { color: var(--muted); text-decoration: none; }
+      .footer-inner a:hover { color: var(--slate); text-decoration: underline; }
+    </style>
   </head>
-  <body class="bg-neutral-50 text-neutral-900 antialiased dark:bg-slate-950 dark:text-slate-100">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <header>
+      <div class="header-inner">
+        <span class="brand">WhoHire</span>
+        <span class="header-note">Private live demo</span>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <p class="kicker">Customer Success · Invitation only</p>
+        <h1>Request access to CS Growth Hub</h1>
+        <p class="lead">ROI snapshots, QBR summaries, and outreach message builders for Customer Success conversations. To keep this live demo private, please ask for permission below and you will receive a direct link once approved.</p>
+
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Share your details</h3>
+              <p>Let me know your name, email, and which WhoHire demo you want to review.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Quick review</h3>
+              <p>I receive an instant email notification and personally review every request.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <div>
+              <h3>Open the live demo</h3>
+              <p>Once approved, I reply with a private link straight to the app.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div id="form-view">
+          <h2>Ask for access</h2>
+          <p class="card-sub">Usually answered quickly during business hours.</p>
+
+          <form id="access-form" name="whohire-access-request" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="whohire-access-request" />
+            <input type="hidden" name="sourceSite" value="whohire-cs-growth-hub.netlify.app" />
+            <p class="hidden">
+              <label>Leave this field blank: <input name="bot-field" /></label>
+            </p>
+
+            <div class="field">
+              <label class="field-label" for="fullName">Full name</label>
+              <input id="fullName" name="fullName" type="text" required placeholder="Alex Rivera" autocomplete="name" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="email">Email address</label>
+              <input id="email" name="email" type="email" required placeholder="alex@company.com" autocomplete="email" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="company">Company or role</label>
+              <input id="company" name="company" type="text" placeholder="Hiring Manager at Acme Home Services" autocomplete="organization" />
+            </div>
+
+            <div class="field">
+              <span class="field-label">Which demo(s) would you like to view?</span>
+              <div class="checks">
+              <label class="check-row">
+                <input type="checkbox" name="demos" value="WhoHire Hub" />
+                <span>
+                  <strong>WhoHire Hub</strong>
+                  <small>Hiring intelligence</small>
+                </span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="demos" value="Indeed &amp; Sponsorship Advisor" />
+                <span>
+                  <strong>Indeed &amp; Sponsorship Advisor</strong>
+                  <small>Campaign diagnostics</small>
+                </span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="demos" value="CS Growth Hub" checked />
+                <span>
+                  <strong>CS Growth Hub</strong>
+                  <small>Customer Success</small>
+                </span>
+              </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="note">Short note (optional)</label>
+              <textarea id="note" name="note" placeholder="Let me know the role or project you are reviewing this for."></textarea>
+            </div>
+
+            <button class="btn" id="submit-btn" type="submit">Request access</button>
+            <p class="error-msg hidden" id="error-msg"></p>
+          </form>
+        </div>
+
+        <div id="success-view" class="success-box hidden">
+          <h2>Request received</h2>
+          <p>Thanks for reaching out. Your request has been sent, and I will email you the private demo link once approved.</p>
+          <a class="link-btn" id="mailto-fallback" href="mailto:zygridr@gmail.com">Email directly instead</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>WhoHire Live Demo Gate</span>
+        <a href="mailto:zygridr@gmail.com">Contact: zygridr@gmail.com</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var form = document.getElementById('access-form');
+        var btn = document.getElementById('submit-btn');
+        var err = document.getElementById('error-msg');
+        var formView = document.getElementById('form-view');
+        var successView = document.getElementById('success-view');
+        var mailtoLink = document.getElementById('mailto-fallback');
+
+        if (!form) return;
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          err.classList.add('hidden');
+
+          var selected = Array.prototype.slice
+            .call(form.querySelectorAll('input[name="demos"]:checked'))
+            .map(function (el) { return el.value; });
+
+          if (selected.length === 0) {
+            err.textContent = 'Please select at least one demo to request.';
+            err.classList.remove('hidden');
+            return;
+          }
+
+          var emailVal = (form.email.value || '').trim();
+          var nameVal = (form.fullName.value || '').trim();
+          var companyVal = (form.company.value || '').trim();
+          var noteVal = (form.note.value || '').trim();
+
+          var params = new URLSearchParams();
+          params.append('form-name', 'whohire-access-request');
+          params.append('sourceSite', 'whohire-cs-growth-hub.netlify.app');
+          params.append('bot-field', form['bot-field'] ? form['bot-field'].value : '');
+          params.append('fullName', nameVal);
+          params.append('email', emailVal);
+          params.append('company', companyVal);
+          params.append('demos', selected.join(', '));
+          params.append('note', noteVal);
+
+          btn.disabled = true;
+          btn.textContent = 'Sending request...';
+
+          fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: params.toString(),
+          })
+            .then(function (response) {
+              if (!response.ok) {
+                throw new Error('Request failed');
+              }
+              var subject = encodeURIComponent('Demo access request: ' + selected.join(', '));
+              var body = encodeURIComponent(
+                'Name: ' + nameVal + '\nEmail: ' + emailVal +
+                (companyVal ? '\nCompany / Role: ' + companyVal : '') +
+                '\nRequested: ' + selected.join(', ') +
+                (noteVal ? '\nNote: ' + noteVal : '')
+              );
+              mailtoLink.href = 'mailto:zygridr@gmail.com?subject=' + subject + '&body=' + body;
+              formView.classList.add('hidden');
+              successView.classList.remove('hidden');
+            })
+            .catch(function () {
+              err.textContent = 'Could not send automatically right now. Please email zygridr@gmail.com directly.';
+              err.classList.remove('hidden');
+              btn.disabled = false;
+              btn.textContent = 'Request access';
+            });
+        });
+      })();
+    </script>
   </body>
 </html>
